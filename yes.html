@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>You're So Special! ❤️</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap");
+
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(45deg, #ff758c, #ff7eb3, #ff9a9e, #fad0c4);
+        background-size: 300% 300%;
+        animation: gradientBG 6s ease infinite;
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+        overflow: hidden;
+        margin: 0;
+      }
+
+      @keyframes gradientBG {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.2);
+        animation: fadeIn 2s ease-in-out;
+        max-width: 600px;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1 {
+        color: #d63384;
+        font-size: 40px;
+        font-family: "Pacifico", cursive;
+        text-shadow: 2px 2px 10px rgba(214, 51, 132, 0.5);
+        animation: heartbeat 2s infinite alternate;
+      }
+
+      @keyframes heartbeat {
+        0% {
+          transform: scale(1);
+        }
+        100% {
+          transform: scale(1.05);
+        }
+      }
+
+      p {
+        font-size: 22px;
+        color: #444;
+        margin-top: 10px;
+      }
+
+      .quote {
+        font-size: 24px;
+        font-weight: 500;
+        color: #d63384;
+        margin-top: 20px;
+        font-style: italic;
+        animation: fadeInOut 4s infinite alternate;
+      }
+
+      @keyframes fadeInOut {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+      }
+
+      .hearts {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .falling-heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: rgba(214, 51, 132, 0.9);
+        border-radius: 50%;
+        box-shadow: 0px 0px 10px rgba(214, 51, 132, 0.7);
+        animation: fall linear infinite;
+      }
+
+      .falling-kiss {
+        position: absolute;
+        font-size: 30px;
+        animation: fallKiss linear infinite;
+        animation-duration: 5s;
+      }
+
+      .heart1 {
+        left: 10%;
+        animation-duration: 4s;
+      }
+      .heart2 {
+        left: 30%;
+        animation-duration: 5s;
+      }
+      .heart3 {
+        left: 70%;
+        animation-duration: 6s;
+      }
+      .heart4 {
+        left: 90%;
+        animation-duration: 7s;
+      }
+
+      .kiss1 {
+        left: 10%;
+        animation-duration: 6s;
+      }
+      .kiss2 {
+        left: 20%;
+        animation-duration: 7s;
+      }
+      .kiss3 {
+        left: 30%;
+        animation-duration: 8s;
+      }
+      .kiss4 {
+        left: 40%;
+        animation-duration: 6s;
+      }
+      .kiss5 {
+        left: 50%;
+        animation-duration: 7s;
+      }
+      .kiss6 {
+        left: 60%;
+        animation-duration: 8s;
+      }
+      .kiss7 {
+        left: 70%;
+        animation-duration: 6s;
+      }
+      .kiss8 {
+        left: 80%;
+        animation-duration: 7s;
+      }
+      .kiss9 {
+        left: 90%;
+        animation-duration: 8s;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-10%) scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: translateY(50%) scale(1.1);
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(110%) scale(1);
+          opacity: 0;
+        }
+      }
+
+      @keyframes fallKiss {
+        0% {
+          transform: translateY(-10%) scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: translateY(50%) scale(1.1);
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(110%) scale(1);
+          opacity: 0;
+        }
+      }
+
+      /* Flexbox for button alignment */
+      .buttons-container {
+        display: flex;
+        justify-content: space-between; /* space buttons on the left and right */
+        width: 100%; /* Full width of the container */
+        margin-top: 20px;
+        padding: 0 20px; /* Optional padding */
+      }
+
+      .continue-btn,
+      .reply-btn,
+      .journey-btn {
+        display: inline-block;
+        padding: 12px 24px;
+        font-size: 20px;
+        font-weight: bold;
+        text-decoration: none;
+        color: white;
+        background: #d63384;
+        border-radius: 30px;
+        box-shadow: 0px 5px 15px rgba(214, 51, 132, 0.4);
+        transition: all 0.3s ease-in-out;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        margin-right: 30px; /* Adjusted margin between buttons */
+      }
+
+      .continue-btn:hover,
+      .reply-btn:hover,
+      .journey-btn:hover {
+        background: #ff4da6;
+        box-shadow: 0px 5px 25px rgba(214, 51, 132, 0.6);
+        transform: scale(1.1);
+      }
+
+      .continue-btn::after,
+      .reply-btn::after,
+      .journey-btn::after {
+        /* content: "→"; */
+        font-size: 22px;
+        position: absolute;
+        right: -25px;
+        opacity: 0;
+        transition: right 0.3s ease-in-out, opacity 0.3s ease-in-out;
+      }
+
+      .continue-btn:hover::after,
+      .reply-btn:hover::after,
+      .journey-btn:hover::after {
+        right: 15px;
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>💞 Yay! You choose “US” 💞</h1>
+      <p>
+        From this moment, it's no longer just <strong>Tanu</strong> and
+        <strong>Mayur</strong>…
+      </p>
+      <p>It's <strong>TanMay — Two souls, one heartbeat ❤️</strong></p>
+
+      <p class="quote" id="quoteText">
+        "Some people search for love their whole life… and some get lucky early.
+        We belong to each other." ✨
+      </p>
+
+      <p class="promise">
+        I promise to respect you, support you, stand by you always… and love you
+        in every lifetime 💍
+      </p>
+
+      <div class="buttons-container">
+        <a
+          href="mailto:rashmiphegade05@gmail.com?subject=You are My Happiness&body=I said Yes with my whole heart!%0AAnd I want this journey with you forever. ❤️"
+          class="reply-btn"
+          >Send Love Letter 💌</a
+        >
+        <a href="index.html" class="journey-btn">Begin Our Forever 🌙</a>
+        <!-- <a href="start.html" class="journey-btn">Begin Our Forever 🌙</a> -->
+      </div>
+    </div>
+
+    <div class="hearts">
+      <!-- Animated Hearts -->
+      <div class="falling-heart heart1"></div>
+      <div class="falling-heart heart2"></div>
+      <div class="falling-heart heart3"></div>
+      <div class="falling-heart heart4"></div>
+
+      <!-- Falling Kiss Emojis -->
+      <div class="falling-kiss kiss1">💋</div>
+      <div class="falling-kiss kiss2">💋</div>
+      <div class="falling-kiss kiss3">💋</div>
+      <div class="falling-kiss kiss4">💋</div>
+      <div class="falling-kiss kiss5">💋</div>
+      <div class="falling-kiss kiss6">💋</div>
+      <div class="falling-kiss kiss7">💋</div>
+      <div class="falling-kiss kiss8">💋</div>
+      <div class="falling-kiss kiss9">💋</div>
+    </div>
+
+    <!-- Background Music -->
+    <audio autoplay loop>
+      <source src="yes.mp3" type="audio/mp3" />
+      Your browser does not support the audio element.
+    </audio>
+
+    <!-- JavaScript for Quote Transition -->
+    <script>
+      const quotes = [
+        '"Love is not about how many days you spend together, but about how much you love each other every day." 💖',
+        '"Every love story is beautiful, but ours is my favorite." ❤️',
+        '"You are my today and all of my tomorrows." ✨',
+        '"In your arms, I’ve found my forever home." 💕',
+        '"You make my heart smile every single day." 🥰',
+      ];
+
+      let quoteIndex = 0;
+      function changeQuote() {
+        document.getElementById("quoteText").innerText = quotes[quoteIndex];
+        quoteIndex = (quoteIndex + 1) % quotes.length;
+      }
+
+      setInterval(changeQuote, 4000);
+    </script>
+  </body>
+</html>
