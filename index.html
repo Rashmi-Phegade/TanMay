@@ -234,16 +234,37 @@
     <!-- <audio autoplay loop>
       <source src="index.mp3" type="audio/mp3" />
     </audio> -->
-    <audio autoplay loop>
-      <source src="index.mp3" type="audio/mp3" />
-      Your browser does not support the audio element.
-    </audio>
+   <audio id="bgMusic" loop>
+  <source src="songs/yes.mp3" type="audio/mp3" />
+  Your browser does not support the audio element.
+</audio>
+
 
     <script>
       function redirectPage(page) {
         // Redirect the user to the specific page (yes.html or no.html)
         window.location.href = page;
+        const audio = document.getElementById("bgMusic");
+
+  // Try autoplay on desktop
+  window.addEventListener("load", () => {
+    audio.play().catch(() => {
+      console.log("Autoplay blocked. Click anywhere to start music.");
+    });
+  });
+
+  // Play on first user interaction (mobile friendly)
+  let musicPlayed = false;
+  document.addEventListener("click", () => {
+    if (!musicPlayed) {
+      audio.play().catch(() => {
+        console.log("Music click triggered.");
+      });
+      musicPlayed = true;
+    }
+  });
       }
     </script>
   </body>
 </html>
+
